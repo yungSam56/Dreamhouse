@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My future house</title>
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <!--<script src="script/aframe-inspector.js"></script>-->
+</head>
+s
+<body>
+  <a-scene shadow="type: pcfsoft" inspector="url:script/aframe-inspector">
+   
+   
+    
+
+    <!-- ASSETS -->
+    <a-assets>
+      <a-asset-item id="myHouse" src="assets/suburban_family_house.glb"></a-asset-item>
+      <a-asset-item id="myCar" src="assets/jeep.glb"></a-asset-item>
+      <a-asset-item id="myTree" src="assets/tree.glb"></a-asset-item>
+      <a-asset-item id="mySofa" src="assets/chair.glb"></a-asset-item>
+      <a-asset-item id="myDog" src="assets/baby_dog.glb"></a-asset-item>
+      <a-asset-item id="swimming_pool" src="assets/swimming_pool.glb"></a-asset-item>
+      <a-asset-item id="Kitchen" src="assets/kitchen_2101-23_colours.glb"></a-asset-item>
+      <a-asset-item id="bed" src="assets/bed.glb"></a-asset-item>
+      
+      <a-asset-item id="room" src="assets/living_room_table.glb"></a-asset-item>
+ 
+      
+      
+      
+      <a-entity gltf-model="#Kitchen"
+          position="2 0.3 -2"
+          scale="1 1 1">
+</a-entity>
+     
+     
+     
+      
+    </a-assets>
+      <!--living room-->
+<!--
+<a-entity data-brackets-id="1980" gltf-model="assets/living_room_table.glb" position="169.55978 -3.73694 -707.08676" scale="50 80 50" rotation="0 88.578129211635 0">
+</a-entity>
+-->
+
+  
+    <a-box data-brackets-id="1328" position="-0.99004 0.6843 0.63048" width="10.2" height="1" depth="8.2" color="#cccccc" material="" geometry=""></a-box>
+      <!--sofa -->
+<a-entity data-brackets-id="238" gltf-model="assets/chair.glb" position="660.57976 -2.12334 377.67203" rotation="0 178.95837127523322 0" scale="1.5 3 2"></a-entity>
+    <!--dog-->
+<a-entity data-brackets-id="3218" gltf-model="assets/baby_dog.glb" position="72.4744 -25.32983 805.7908" scale="70 94 70" rotation="0 102.68091238098509 0">
+</a-entity>
+<!--kitchen-->
+<!--
+<a-entity data-brackets-id="1015" gltf-model="assets/kitchen_2101-23_colours.glb" position="782.24641 9.29945 -373.00535" scale="20 50 34" rotation="0 -1.686214791070013 0" >
+</a-entity>
+-->
+<!--bed-->
+<!--
+<a-entity data-brackets-id="536" gltf-model="assets/bed.glb" position="707.38799 6.7137 -1138.12768" scale="30 55 35" rotation="0 -179.1375464788324 0">
+</a-entity>
+-->
+    <!-- HOUSE -->
+  <a-entity data-brackets-id="3031" gltf-model="assets/suburban_family_house.glb" position="268.24348 6.39046 723.84339" scale="20 30 25"></a-entity>
+  <!--car-->
+<a-entity data-brackets-id="391" gltf-model="assets/jeep.glb" position="-226.1621 -6.68998 595.10784" scale="70 94 70" rotation="0 10.68091238098509 0">
+</a-entity>
+    
+
+    <!-- TREES -->
+    <a-entity gltf-model="#myTree" position="1 1 1" scale="1.5 1.5 1.5"></a-entity>
+    <a-entity gltf-model="#myTree" position="20 0.1 -10" scale="1.8 1.8 1.8"></a-entity>
+
+    <!-- SOFA -->
+    <!--<a-entity gltf-model="#mySofa" position="2 0.35 -3" rotation="0 180 0"></a-entity>-->
+
+    <!-- POOL -->
+ <!--
+ <a-entity data-brackets-id="614" gltf-model="assets/swimming_pool.glb" position="181.47173 30.00034 -1421.597" scale="20 20 30" rotation="0 0.1627200138171538 0" >
+</a-entity>
+-->
+
+    <!-- LIGHT -->
+    <a-light type="ambient" intensity="0.9"></a-light>
+    <a-light type="directional" position="-5 15 5" intensity="0.7"></a-light>
+
+    <!-- ENVIRONMENT -->
+    <a-sky color="#87CEEB" scale="-5 5 5" position="0 0 0"></a-sky>
+    <a-plane position="0 -1 0" rotation="-90 0 0" width="500" height="500" color="#2d5a27" scale="100 100 100"></a-plane>
+
+    <!-- CAMERA -->
+    <a-entity data-brackets-id="171" position="315.28402 121.40063 1073.06249" active="true" id="cameraRig">
+   <a-camera
+   id="camera"
+   loook-controls="pointerLockEnabled: true"
+   wasd-controls="acceleration: 3000; fly: true"
+   position="0 1.6 0"></a-camera>
+   
+   </a-entity>
+   
+   
+   
+   
+  <script>
+    const camera = document.querySelector('a-camera');
+    const rig = document.querySelector('#cameraRig');
+
+    // Smooth Zoom (Move camera forward/back instead of only FOV)
+    window.addEventListener('wheel', (event) => {
+      
+      let position = rig.getAttribute('position');
+
+      // Move forward/backward
+      position.z += event.deltaY * 0.02;
+
+      // LIMIT zoom range (important)
+      position.z = Math.min(Math.max(position.z, 10), 100);
+
+      rig.setAttribute('position', position);
+    });
+
+    // Keyboard Controls
+    window.addEventListener('keydown', (event) => {
+      const key = event.key.toLowerCase();
+
+      // RESET
+      if (key === 'r') {
+        rig.setAttribute('position', '0 2 55');
+        rig.setAttribute('rotation', '0 180 0');
+        camera.setAttribute('fov', 75);
+      }
+
+      // TOP VIEW
+      if (key === 't') {
+        rig.setAttribute('position', '0 45 0');
+        rig.setAttribute('rotation', '-90 0 0');
+        cameraEntity.setAttribute('camera', 'fov', 60);
+        console.log("Top View Activated");
+      }
+    });
+    
+  </script>
+
+
